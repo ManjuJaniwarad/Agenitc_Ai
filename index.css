@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --primary-forest: #123D32;
+    --primary-emerald: #176B50;
+    --secondary-light: #E8F1EA;
+    --secondary-soft: #D7E8DC;
+    --accent-gold: #C5A059;
+    --border-scholarly: #D1DFD6;
+    --surface-paper: #FFFFFF;
+    --surface-parchment: #F7FAF8;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #1A2822;
+    background-color: #F8FAF9;
+  }
+
+  h1, h2, h3, .font-serif-scholarly {
+    font-family: 'Georgia', 'Cambria', 'Times New Roman', 'Times', serif;
+  }
+
+  .font-brand {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    letter-spacing: 0.05em;
+  }
+
+  code, pre, .font-mono-scholarly {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+/* Custom scrollbars for scholarly tables and code viewers */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #F0F5F2;
+}
+::-webkit-scrollbar-thumb {
+  background: #B6CEC0;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #176B50;
+}
+
+@media print {
+  @page {
+    size: letter;
+    margin: 0.75in;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+  }
+
+  .no-print,
+  header,
+  nav.top-nav {
+    display: none !important;
+  }
+
+  .academic-report-document {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .academic-report-document h1,
+  .academic-report-document h2,
+  .academic-report-document h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .academic-report-document table,
+  .academic-report-document tr,
+  .academic-report-document figure,
+  .academic-report-document .gap-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  #sec-4,
+  #sec-5,
+  #sec-10 {
+    break-before: page;
+    page-break-before: always;
+  }
+}
